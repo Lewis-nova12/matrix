@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Glitch Matrix</title>
+    <style>
+        .glitch {
+            font-family: 'Courier New', monospace;
+            color: white;
+            background-color: black;
+            text-shadow: 0px 0px 10px rgba(255, 0, 0, 0.8), 0px 0px 20px rgba(255, 0, 0, 0.6), 0px 0px 30px rgba(255, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<h2 class="glitch" id="glitchText">I’m the glitch you want to see in your Matrix</h2>
+
+<script>
+    const message = "I’m the glitch you want to see in your Matrix";
+    const glitchText = document.getElementById("glitchText");
+
+    let glitchIndex = 0;
+
+    function glitchEffect() {
+        let brokenMessage = "";
+        for (let i = 0; i < message.length; i++) {
+            if (Math.random() < 0.1) {  // 10% chance to glitch each character
+                brokenMessage += String.fromCharCode(Math.floor(Math.random() * 256));  // Random char
+            } else {
+                brokenMessage += message[i];
+            }
+        }
+        glitchText.innerHTML = brokenMessage;
+    }
+
+    setInterval(glitchEffect, 100);  // Glitch every 100ms
+</script>
+</body>
+</html>
